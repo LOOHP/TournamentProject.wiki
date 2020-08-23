@@ -7,7 +7,6 @@ The tournament server accepts connections from TCP clients and communicates with
 |Byte|1|An integer between -128 and 127|Signed 8-bit integer, two's complement|
 |Int|4|An integer between -2147483648 and 2147483647|Signed 32-bit integer, two's complement|
 |String|≥ 4|A sequence of Unicode scalar values|UTF-8 string prefixed with its size in bytes as an Int.|
-|Packet ID|1|An integer between -128 and 127|Encoded as a Byte|
 |HashMap|≥ 4|See below|Serialized and then encoded as a String|
 
 **HashMap**
@@ -37,7 +36,7 @@ public Object deserialize(String s) {
 |Field Name|Field Type|Notes|
 |---|---|---|
 |Length|Int|Length of Packet ID + Data|
-|Packet ID|Int||
+|Packet ID|Byte||
 |Data|Byte Array|Depends on the packet ID, see the sections below|
 
 ***
