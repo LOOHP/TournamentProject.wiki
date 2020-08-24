@@ -68,7 +68,7 @@ Note: A prompt asking the client to save the report will appear once a client re
 
 Note: This packet is sent in response to Request Round Number packet and when a client first connects.
 
-**Send Round Number**
+**Send Client Language**
 |Packet ID|Bound To|Fields|Description|
 |---|---|---|---|
 |0x04|Client|HashMap|The Language Mapping to send to the client|
