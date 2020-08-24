@@ -7,28 +7,32 @@ The tournament server accepts connections from TCP clients and communicates with
 |Byte|1|An integer between -128 and 127|Signed 8-bit integer, two's complement|
 |Int|4|An integer between -2147483648 and 2147483647|Signed 32-bit integer, two's complement|
 |String|≥ 4|A sequence of Unicode scalar values|UTF-8 string prefixed with its size in bytes as an Int.|
-|HashMap|≥ 4|See below|Serialized and then encoded as a String|
+|Mapping|≥ 4|See below||
 
-**HashMap**
-
-Code to serialize and deserialize the HashMap to be encoded as a String.
-```java
-public String serialize(Serializable o) {
-	ByteArrayOutputStream baos = new ByteArrayOutputStream();
-	ObjectOutputStream oos = new ObjectOutputStream(baos);
-	oos.writeObject(o);
-	oos.close();
-	return Base64.getEncoder().encodeToString(baos.toByteArray());
-}
-	
-public Object deserialize(String s) {
-	byte[] data = Base64.getDecoder().decode(s);
-	ObjectInputStream ois = new ObjectInputStream(new ByteArrayInputStream(data));
-	Object o = ois.readObject();
-	ois.close();
-	return o;
-}
-```
+\
+**Mapping**
+<table>
+  <tr>
+    <th>Field Name</td>
+    <th colspan="2">Field Type</td>
+    <th>Notes</td>
+  </tr>
+  <tr>
+    <td>Size</td>
+    <td colspan="2">Int</td>
+    <td>Size of the following array (Size of the mapping)</td>
+  </tr>
+  <tr>
+    <td rowspan="2">Entries</td>
+    <td rowspan="2">Array</td>
+    <td>String</td>
+    <td>The key of an entry</td>
+  </tr>
+  <tr>
+    <td>String</td>
+    <td>The value of the previous key</td>
+  </tr>
+</table>
 
 ***
 
@@ -71,7 +75,7 @@ Note: This packet is sent in response to Request Round Number packet and when a 
 **Send Client Language**
 |Packet ID|Bound To|Fields|Description|
 |---|---|---|---|
-|0x04|Client|HashMap|The Language Mapping to send to the client|
+|0x04|Client|Mapping|The Language Mapping to send to the client|
 
 Note: This packet is sent when a client first connects.
 
