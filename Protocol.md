@@ -4,10 +4,11 @@ The tournament server accepts connections from TCP clients and communicates with
 ### Data Types
 |Data Type|Size (Byte)|Encode|Notes|
 |---|---|---|---|
-|Byte|1|An integer between -128 and 127|Signed 8-bit integer, two's complement|
-|Int|4|An integer between -2147483648 and 2147483647|Signed 32-bit integer, two's complement|
+|Byte|1|An integer between -128 and 127|Signed 8-bit integer, two's complement.|
+|Int|4|An integer between -2147483648 and 2147483647|Signed 32-bit integer, two's complement.|
 |String|≥ 4|A sequence of Unicode scalar values|UTF-8 string prefixed with its size in bytes as an Int.|
 |Mapping|≥ 4|See below||
+|Array of X|Count times size of X|Zero or more fields of type X|The count must be known from the context.|
 
 \
 **Mapping**
