@@ -78,7 +78,7 @@ Note: This packet is sent in response to Request Round Number packet and when a 
 |---|---|---|---|
 |0x04|Client|Mapping|The Language Mapping to send to the client|
 
-Note: This packet is sent when a client first connects.
+Note: This packet is sent when a client first connects, a prompt asking the user to apply the language pack or not will be created on the client.
 
 ***
 
